@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Calgary Grille</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       VARIABLES — extracted from both Variant files
+       design-2a9: bg-void #050404, gold-bright #d4af37, text-primary #f0ece1
+       design-49e: black-absolute #000, amber-core #ff6b1a, text-main #e8e3d8
+       Merged into one warm-dark system favoring design-49e palette
+    ============================================================ */
+    :root {
+      --bg:            #000000;
+      --bg-surface:    #0a0a0a;
+      --bg-elevated:   #111111;
+      --gold:          #d4af37;
+      --gold-muted:    #8c734b;
+      --gold-dim:      rgba(212,175,55,0.4);
+      --gold-hair:     rgba(212,175,55,0.15);
+      --amber:         #ff6b1a;
+      --amber-glow:    #b84e14;
+      --crimson:       #2a0808;
+      --text:          #e8e3d8;
+      --text-muted:    #8a857d;
+      --text-ghost:    #4a453e;
+      --font-serif:    'Cormorant Garamond', serif;
+      --font-sans:     'Montserrat', sans-serif;
+      --ease:          cubic-bezier(0.16, 1, 0.3, 1);
+      --pad:           4vw;
+      --max:           1600px;
+      --nav-h:         88px;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    ::selection { background: var(--gold-dim); color: var(--bg); }
+
+    img { display: block; max-width: 100%; }
+
+    /* ============================================================
+       TYPOGRAPHY
+    ============================================================ */
+    .t-micro {
+      font-family: var(--font-sans);
+      font-size: 0.62rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+    }
+
+    .t-nav {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.35s ease;
+    }
+    .t-nav:hover { color: var(--gold); }
+
+    .t-display {
+      font-family: var(--font-serif);
+      font-weight: 300;
+      line-height: 1.05;
+    }
+
+    /* ============================================================
+       LAYOUT
+    ============================================================ */
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--pad);
+    }
+
+    .hairline { border-top: 1px solid var(--gold-hair); }
+    .hairline-left { border-left: 1px solid var(--gold-hair); }
+
+    /* ============================================================
+       NAVIGATION — from design-49e
+    ============================================================ */
+    #site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--pad);
+      justify-content: space-between;
+      z-index: 200;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
+      transition: background 0.4s ease, border-color 0.4s ease;
+      border-bottom: 1px solid transparent;
+    }
+    #site-nav.scrolled {
+      background: rgba(0,0,0,0.96);
+      border-bottom-color: var(--gold-hair);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a { position: relative; }
+    .nav-links a.active { color: var(--gold); }
+
+    .btn-reserve {
+      border: 1px solid var(--gold-muted);
+      padding: 0.65rem 1.8rem;
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-reserve::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: var(--gold-muted);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.6s var(--ease);
+      z-index: -1;
+    }
+    .btn-reserve:hover::before { transform: scaleY(1); }
+    .btn-reserve:hover { color: var(--bg) !important; }
+
+    /* Burger */
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .burger span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--text);
+      transition: all 0.3s ease;
+    }
+    .burger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      inset-inline: 0;
+      background: rgba(0,0,0,0.97);
+      border-top: 1px solid var(--gold-hair);
+      flex-direction: column;
+      z-index: 199;
+      padding: 0 var(--pad);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--gold-hair);
+      transition: color 0.3s ease;
+    }
+    .mobile-menu a:hover { color: var(--text); }
+    .mobile-menu a:last-child { border-bottom: none; color: var(--gold); padding-bottom: 2rem; }
+
+    /* ============================================================
+       HERO — design-2a9 treatment: bordered frame, bg photo, coordinates
+    ============================================================ */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Food photo bg — 30% opacity exactly as in design-2a9 */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=2574&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.42;
+      z-index: 0;
+    }
+
+    /* Radial gradient overlay darkening edges — from design-2a9 */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.7) 60%, rgba(0,0,0,0.95) 100%);
+      z-index: 1;
+    }
+
+    /* Amber glow — from design-49e */
+    .hero-glow {
+      position: absolute;
+      bottom: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70vw;
+      height: 70vw;
+      max-width: 900px;
+      background: radial-gradient(circle, var(--amber) 0%, var(--amber-glow) 20%, var(--crimson) 50%, transparent 70%);
+      opacity: 0.25;
+      mix-blend-mode: screen;
+      filter: blur(80px);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-intro {
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.5em;
+      color: var(--text-ghost);
+    }
+
+    /* Bordered frame — exact from design-2a9 */
+    .logo-frame {
+      border: 2px solid var(--gold);
+      padding: 3rem 5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    /* Corner decorations on the frame */
+    .logo-frame::before,
+    .logo-frame::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: var(--gold);
+      border-style: solid;
+    }
+    .logo-frame::before {
+      top: -6px; left: -6px;
+      border-width: 2px 0 0 2px;
+    }
+    .logo-frame::after {
+      bottom: -6px; right: -6px;
+      border-width: 0 2px 2px 0;
+    }
+
+    .logo-text {
+      font-family: var(--font-sans);
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      text-align: center;
+      text-shadow: 0 4px 32px rgba(0,0,0,0.6);
+      line-height: 1.2;
+    }
+    .logo-text span { display: block; }
+
+    .hero-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--gold-muted);
+      margin: 1.2rem auto;
+    }
+
+    .hero-outro {
+      margin-top: 2.5rem;
+      letter-spacing: 0.4em;
+      color: var(--text-ghost);
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+      z-index: 10;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--gold-muted), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+      49%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      50%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+    }
+
+    /* Fixed coordinates — from design-2a9 */
+    .coord-corner {
+      position: fixed;
+      bottom: 2rem;
+      right: var(--pad);
+      text-align: right;
+      z-index: 150;
+      line-height: 2;
+      letter-spacing: 0.2em;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       ABOUT SECTION
+    ============================================================ */
+    .about {
+      padding: 10rem 0;
+      background: var(--bg-surface);
+      position: relative;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 4fr 5fr;
+      gap: 8vw;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+      padding-right: 2rem;
+      padding-bottom: 2rem;
+    }
+    .about-img-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 75%; height: 75%;
+      border: 1px solid var(--gold-muted);
+      z-index: 0;
+    }
+    .about-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      position: relative;
+      z-index: 1;
+      filter: grayscale(20%) contrast(1.15);
+    }
+
+    .about-content { position: relative; }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      color: var(--gold);
+    }
+    .section-label::before {
+      content: '';
+      width: 14px; height: 1px;
+      background: var(--gold);
+    }
+
+    .about-title {
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      margin-bottom: 2rem;
+      color: var(--text);
+    }
+    .about-title i { color: var(--gold-muted); font-style: italic; }
+
+    .drop-cap {
+      float: left;
+      font-family: var(--font-serif);
+      font-size: 5rem;
+      line-height: 0.78;
+      padding-right: 0.8rem;
+      padding-top: 0.4rem;
+      color: var(--gold);
+    }
+
+    .about-text p {
+      font-size: 0.88rem;
+      line-height: 1.9;
+      color: var(--text-muted);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .sys-data {
+      margin-top: 3.5rem;
+      display: flex;
+      gap: 0;
+      padding-top: 2rem;
+    }
+    .sys-data-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding-right: 3rem;
+    }
+    .sys-data-item + .sys-data-item {
+      padding-left: 3rem;
+      padding-right: 3rem;
+      border-left: 1px solid var(--gold-hair);
+    }
+    .sys-data-item:last-child { padding-right: 0; }
+    .sys-data-val {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--text);
+    }
+
+    /* ============================================================
+       GALLERY — 4 featured dishes, hover zoom from design-49e
+    ============================================================ */
+    .gallery {
+      padding: 8rem 0 10rem;
+      background: var(--bg);
+    }
+
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 2rem;
+      margin-bottom: 5rem;
+      border-bottom: 1px solid var(--gold-hair);
+    }
+
+    .gallery-title {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      color: var(--text);
+    }
+
+    /* Uniform 2×2 grid — all cards identical size */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .g-card {
+      position: relative;
+      height: 480px;
+      overflow: hidden;
+    }
+
+    /* img-wrap fills the entire card — image always covers fully */
+    .g-img-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--bg-elevated);
+    }
+
+    /* Dark toning overlay — unifies all images into the warm-dark world */
+    .g-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 6, 4, 0.38);
+      mix-blend-mode: multiply;
+      z-index: 2;
+      pointer-events: none;
+      transition: opacity 1.5s var(--ease);
+    }
+    .g-card:hover .g-img-wrap::after {
+      opacity: 0.55;
+    }
+
+    /* Zoom + brighten on hover — exact from design-49e */
+    .g-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.75;
+      transition: transform 1.5s var(--ease), opacity 1.5s var(--ease);
+    }
+    .g-card:hover .g-img {
+      transform: scale(1.04);
+      opacity: 1;
+    }
+
+    /* Amber glow on second card — from design-49e */
+    .g-card:nth-child(2)::before {
+      content: '';
+      position: absolute;
+      top: 15%; right: -25%;
+      width: 80%; height: 60%;
+      background: radial-gradient(circle, var(--amber-glow) 0%, transparent 70%);
+      opacity: 0.12;
+      mix-blend-mode: screen;
+      filter: blur(50px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Hover overlay — always at the bottom of the card, inside it */
+    .g-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 3.5rem 1.8rem 1.8rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.4) 60%, transparent 100%);
+      transform: translateY(10px);
+      opacity: 0;
+      transition: transform 0.7s var(--ease), opacity 0.7s var(--ease);
+      z-index: 10;
+    }
+    .g-card:hover .g-info { transform: translateY(0); opacity: 1; }
+
+    .g-dish-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.4rem;
+    }
+    .g-dish-name {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--text);
+    }
+    .g-dish-price {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+    .g-dish-cut {
+      font-family: var(--font-sans);
+      font-size: 0.58rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    /* Number watermark — inside top-right of card */
+    .g-num {
+      position: absolute;
+      top: 0.8rem; right: 1rem;
+      font-family: var(--font-serif);
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--gold-dim);
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    /* Badge on cards */
+    .g-badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 0.4rem 0.9rem;
+      z-index: 8;
+    }
+
+    /* ============================================================
+       FOOTER — from design-49e (centered logo, links, info)
+    ============================================================ */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--gold-hair);
+      padding: 5rem 0 2.5rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: var(--font-serif);
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 2rem;
+      text-decoration: none;
+      transition: opacity 0.3s ease;
+    }
+    .footer-logo:hover { opacity: 0.75; }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-address {
+      font-size: 0.72rem;
+      line-height: 2.2;
+      color: var(--text-ghost);
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 2rem;
+    }
+
+    .footer-copy {
+      font-size: 0.58rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #2a2a2a;
+    }
+
+    /* ============================================================
+       SCROLL FADE-IN
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    }
+    .reveal.vis { opacity: 1; transform: translateY(0); }
+    .reveal.d1 { transition-delay: 0.1s; }
+    .reveal.d2 { transition-delay: 0.2s; }
+    .reveal.d3 { transition-delay: 0.3s; }
+    .reveal.d4 { transition-delay: 0.4s; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 4rem; }
+      .about-img { aspect-ratio: 16/9; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .g-card { height: 360px; }
+      .g-info { opacity: 1; transform: translateY(0); }
+      .logo-frame { padding: 2rem 2.5rem; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .burger { display: flex; }
+      .about { padding: 6rem 0; }
+      .gallery { padding: 5rem 0 6rem; }
+      .sys-data { flex-direction: column; gap: 1.5rem; }
+      .sys-data-item + .sys-data-item { border-left: none; padding-left: 0; border-top: 1px solid var(--gold-hair); padding-top: 1.5rem; }
+      .gallery-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .coord-corner { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="site-nav">
+  <a href="index.html" class="nav-logo">CG.</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="t-nav active">The Grille</a></li>
+    <li><a href="menu.html" class="t-nav">The Menu</a></li>
+    <li><a href="reservations.html" class="t-nav">Contact</a></li>
+    <li><a href="reservations.html" class="t-nav btn-reserve">Reservations</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">The Grille</a>
+  <a href="menu.html">The Menu</a>
+  <a href="reservations.html">Contact</a>
+  <a href="reservations.html">Reservations</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <p class="hero-intro t-micro">Established &nbsp;&mdash;&nbsp; MMXIV</p>
+
+    <div class="logo-frame">
+      <h1 class="logo-text">
+        <span>The</span>
+        <span>Calgary</span>
+        <span>Grille</span>
+      </h1>
+      <div class="hero-divider"></div>
+      <p class="t-micro" style="letter-spacing:0.35em; color: var(--gold-muted);">Stephen Avenue &nbsp;&mdash;&nbsp; Alberta</p>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span class="t-micro">Descend</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="wrap">
+    <div class="about-grid">
+
+      <div class="about-img-wrap reveal">
+        <img
+          src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1200&auto=format&fit=crop"
+          alt="The Calgary Grille interior"
+          class="about-img"
+        />
+      </div>
+
+      <div class="about-content reveal d1">
+        <div class="section-label t-micro">Our Philosophy</div>
+        <h2 class="about-title t-display">Primal Elements,<br><i>Refined.</i></h2>
+        <div class="about-text">
+          <p>
+            <span class="drop-cap">A</span>t the intersection of raw power and delicate precision lies our culinary ethos. We source the absolute finest cuts from independent Alberta producers, subjecting them to the uncompromising heat of open hardwood embers.
+          </p>
+          <p>
+            Designed as a sanctuary from the pale light of the modern city, the dining room invites a descent into an atmosphere of velvet shadows and amber illumination. Here, every detail — from the weight of the silver to the geometry of the plate — is calibrated for an intoxicating experience.
+          </p>
+        </div>
+
+        <div class="sys-data hairline">
+          <div class="sys-data-item">
+            <span class="t-micro">Wood</span>
+            <span class="sys-data-val">Birch &amp; Oak</span>
+          </div>
+          <div class="sys-data-item">
+            <span class="t-micro">Aging</span>
+            <span class="sys-data-val">45 Days</span>
+          </div>
+          <div class="sys-data-item">
+            <span class="t-micro">Capacity</span>
+            <span class="sys-data-val">Intimate</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY — Featured Dishes -->
+<section class="gallery">
+  <div class="wrap">
+
+    <div class="gallery-header reveal">
+      <div>
+        <div class="section-label t-micro">The Collection</div>
+        <h2 class="gallery-title t-display">Featured Cuts</h2>
+      </div>
+      <a href="menu.html" class="t-nav" style="border-bottom:1px solid var(--gold-muted); padding-bottom:0.4rem;">View Full Menu &rarr;</a>
+    </div>
+
+    <div class="gallery-grid">
+
+      <!-- Card 1: Tomahawk -->
+      <div class="g-card reveal">
+        <div class="g-num">01</div>
+        <div class="g-badge"><span class="t-micro" style="color:var(--gold); font-size:0.55rem; letter-spacing:0.15em;">Signature</span></div>
+        <div class="g-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=1400&auto=format&fit=crop"
+            alt="Bone-In Tomahawk"
+            class="g-img"
+          />
+        </div>
+        <div class="g-info">
+          <div class="g-dish-meta">
+            <span class="g-dish-name">Bone-In Tomahawk</span>
+            <span class="g-dish-price">185</span>
+          </div>
+          <span class="g-dish-cut">45-Day Dry Aged &nbsp;&mdash;&nbsp; White Oak &nbsp;&mdash;&nbsp; Table-Side Service</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Striploin -->
+      <div class="g-card reveal d1">
+        <div class="g-num">02</div>
+        <div class="g-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1000&auto=format&fit=crop"
+            alt="Alberta Striploin"
+            class="g-img"
+          />
+        </div>
+        <div class="g-info">
+          <div class="g-dish-meta">
+            <span class="g-dish-name">Alberta Striploin</span>
+            <span class="g-dish-price">95</span>
+          </div>
+          <span class="g-dish-cut">Brant Lake Wagyu &nbsp;&mdash;&nbsp; Binchotan Sear</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Venison -->
+      <div class="g-card reveal d2">
+        <div class="g-num">03</div>
+        <div class="g-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1400&auto=format&fit=crop"
+            alt="Ember-Roasted Venison"
+            class="g-img"
+          />
+        </div>
+        <div class="g-info">
+          <div class="g-dish-meta">
+            <span class="g-dish-name">Ember-Roasted Venison</span>
+            <span class="g-dish-price">78</span>
+          </div>
+          <span class="g-dish-cut">Wild Saddle &nbsp;&mdash;&nbsp; Juniper &nbsp;&mdash;&nbsp; Summer Chanterelles</span>
+        </div>
+      </div>
+
+      <!-- Card 4: Osetra -->
+      <div class="g-card reveal d3">
+        <div class="g-num">04</div>
+        <div class="g-badge"><span class="t-micro" style="color:var(--gold); font-size:0.55rem; letter-spacing:0.15em;">Reserve</span></div>
+        <div class="g-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?q=80&w=1200&auto=format&fit=crop"
+            alt="Imperial Osetra"
+            class="g-img"
+          />
+        </div>
+        <div class="g-info">
+          <div class="g-dish-meta">
+            <span class="g-dish-name">Imperial Osetra</span>
+            <span class="g-dish-price">220</span>
+          </div>
+          <span class="g-dish-cut">Sustainable Caspian &nbsp;&mdash;&nbsp; Crushed Black Ice</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <a href="index.html" class="footer-logo">The Calgary Grille</a>
+    <nav class="footer-links">
+      <a href="index.html" class="t-nav">The Grille</a>
+      <a href="menu.html" class="t-nav">The Menu</a>
+      <a href="reservations.html" class="t-nav">Reservations</a>
+      <a href="#" class="t-nav">Instagram</a>
+      <a href="#" class="t-nav">Press</a>
+    </nav>
+    <p class="footer-address">
+      123 Stephen Avenue SW &nbsp;&mdash;&nbsp; Calgary, Alberta T2P 1C5<br>
+      Mon &ndash; Thu &nbsp;5 pm &ndash; 10 pm &nbsp;&nbsp;|&nbsp;&nbsp; Fri &ndash; Sat &nbsp;5 pm &ndash; 11 pm &nbsp;&nbsp;|&nbsp;&nbsp; Sunday Closed
+    </p>
+    <p class="footer-copy">&copy; MMXIV &nbsp; The Calgary Grille &nbsp;&mdash;&nbsp; All Rights Reserved</p>
+  </div>
+</footer>
+
+<!-- COORDINATES — fixed bottom-right, from design-2a9 -->
+<div class="coord-corner t-micro">
+  LAT. 51.0447&deg; N<br>
+  LONG. 114.0719&deg; W
+</div>
+
+<script>
+  // Nav scroll behavior
+  const nav = document.getElementById('site-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // Mobile burger
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      burger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

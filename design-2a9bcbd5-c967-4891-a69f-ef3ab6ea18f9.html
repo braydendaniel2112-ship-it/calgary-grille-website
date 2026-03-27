@@ -1,0 +1,510 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">The Calgary Grille</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&amp;family=Inter:wght@300;400&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            
+            --bg-void: #050404;
+            --bg-base: #0b0908;
+            --bg-surface: #120e0c;
+            --gold-bright: #d4af37;
+            --gold-muted: #6b5824;
+            --gold-ghost: rgba(212, 175, 55, 0.15);
+            --text-primary: #f0ece1;
+            --text-secondary: #8c857b;
+            --text-ghost: #4a453e;
+            
+            
+            --font-display: 'Montserrat', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            
+            
+            --grid-border: 1px solid var(--gold-ghost);
+            --pad-global: 4vw;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        
+        .system-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1rem;
+            padding: 0 var(--pad-global);
+        }
+        .system-grid::before, .system-grid::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: var(--gold-ghost);
+        }
+        .system-grid::before { left: var(--pad-global); }
+        .system-grid::after { right: var(--pad-global); }
+        .grid-line {
+            height: 100%;
+            border-left: 1px solid rgba(255,255,255,0.02);
+        }
+
+        
+        .t-display {
+            font-family: var(--font-display);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            line-height: 1.1;
+        }
+        .t-micro {
+            font-family: var(--font-display);
+            font-size: 0.65rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.8em;
+            color: var(--text-secondary);
+        }
+        .t-gold { color: var(--gold-bright); }
+
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem var(--pad-global);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            mix-blend-mode: difference;
+        }
+        .nav-logo {
+            font-size: 0.75rem;
+            letter-spacing: 0.4em;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-weight: 500;
+        }
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+        .nav-link {
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            color: var(--text-primary);
+            text-decoration: none;
+            text-transform: uppercase;
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background: var(--gold-bright);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            z-index: 10;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            
+            background-image: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=2574&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3;
+            z-index: -2;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 0%, var(--bg-void) 80%);
+            z-index: -1;
+        }
+
+        .hero-intro {
+            margin-bottom: 2rem;
+            color: var(--text-ghost);
+        }
+
+        .logo-frame {
+            border: 2px solid var(--gold-bright);
+            padding: 3rem 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            background: rgba(11, 9, 8, 0.4);
+            backdrop-filter: blur(4px);
+        }
+
+        .logo-text {
+            font-size: 3.5rem;
+            text-align: center;
+            color: var(--gold-bright);
+            text-shadow: 0 4px 24px rgba(0,0,0,0.5);
+            margin: 0;
+        }
+        
+        .logo-text span {
+            display: block;
+        }
+
+        .hero-outro {
+            margin-top: 2rem;
+        }
+
+        
+        section {
+            position: relative;
+            z-index: 10;
+            padding: 10vw var(--pad-global);
+        }
+
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .about-image {
+            grid-column: 2 / 6;
+            aspect-ratio: 3/4;
+            background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=2338&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            filter: grayscale(100%) contrast(1.2) brightness(0.7);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: -15px;
+            border: 1px solid var(--gold-muted);
+            z-index: -1;
+        }
+
+        .about-content {
+            grid-column: 7 / 12;
+            padding-left: 3rem;
+            border-left: 1px solid var(--gold-muted);
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        .section-label::before {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--gold-bright);
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 35ch;
+        }
+
+        .about-content p:first-of-type {
+            color: var(--text-primary);
+            font-size: 1.4rem;
+            font-family: var(--font-display);
+            font-weight: 300;
+            line-height: 1.4;
+        }
+
+        
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 4rem;
+            padding-bottom: 1rem;
+            border-bottom: var(--grid-border);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem 6rem;
+        }
+
+        .dish-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            position: relative;
+        }
+
+        
+        .dish-item::before {
+            content: '';
+            position: absolute;
+            top: -1rem;
+            left: 0;
+            width: 20px;
+            height: 1px;
+            background: var(--gold-muted);
+        }
+
+        .dish-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .dish-title {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            letter-spacing: 0.1em;
+        }
+
+        .dish-price {
+            font-family: var(--font-display);
+            color: var(--gold-bright);
+            letter-spacing: 0.1em;
+        }
+
+        .dish-meta {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .meta-tag {
+            border: 1px solid var(--text-ghost);
+            padding: 0.2rem 0.4rem;
+            font-size: 0.55rem;
+        }
+
+        .dish-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            max-width: 90%;
+        }
+
+        
+        footer {
+            padding: 4rem var(--pad-global);
+            border-top: var(--grid-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-base);
+            position: relative;
+            z-index: 10;
+        }
+
+        
+        .coord-corner {
+            position: fixed;
+            bottom: 2rem;
+            right: var(--pad-global);
+            text-align: right;
+            z-index: 100;
+            mix-blend-mode: difference;
+        }
+
+        @media (max-width: 1024px) {
+            .about-grid { grid-template-columns: 1fr; gap: 4rem; }
+            .about-image { grid-column: 1 / -1; aspect-ratio: 16/9; }
+            .about-content { grid-column: 1 / -1; padding-left: 0; border-left: none; border-top: 1px solid var(--gold-muted); padding-top: 2rem; }
+            .menu-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .logo-text { font-size: 2.5rem; }
+            .logo-frame { padding: 2rem; }
+            .system-grid { display: none; } 
+        }
+    </style>
+</head>
+<body vid="9">
+
+    
+    <div class="system-grid" vid="10">
+        <div class="grid-line" vid="11"></div><div class="grid-line" vid="12"></div><div class="grid-line" vid="13"></div>
+        <div class="grid-line" vid="14"></div><div class="grid-line" vid="15"></div><div class="grid-line" vid="16"></div>
+        <div class="grid-line" vid="17"></div><div class="grid-line" vid="18"></div><div class="grid-line" vid="19"></div>
+        <div class="grid-line" vid="20"></div><div class="grid-line" vid="21"></div><div class="grid-line" vid="22"></div>
+    </div>
+
+    <nav vid="23">
+        <a href="#" class="nav-logo" vid="24">TCG.</a>
+        <div class="nav-links" vid="25">
+            <a href="#" class="nav-link" vid="26">Reservations</a>
+            <a href="#" class="nav-link" vid="27">The Menu</a>
+        </div>
+    </nav>
+
+    <header class="hero" vid="28">
+        <div class="hero-bg" vid="29"></div>
+        <div class="hero-overlay" vid="30"></div>
+        
+        <div class="hero-intro t-micro" vid="31">
+            ESTABLISHED &nbsp; / &nbsp; MMXIV
+        </div>
+
+        
+        <div class="logo-frame" vid="32">
+            <h1 class="logo-text t-display" vid="33">
+                <span vid="34">THE</span>
+                <span vid="35">CALGARY</span>
+                <span vid="36">GRILLE</span>
+            </h1>
+        </div>
+
+        <div class="hero-outro t-micro" vid="37">
+            STEPHEN AVENUE &nbsp; / &nbsp; ALBERTA
+        </div>
+    </header>
+
+    <section class="about-section" vid="38">
+        <div class="about-grid" vid="39">
+            <div class="about-image" vid="40"></div>
+            <div class="about-content" vid="41">
+                <div class="section-label t-micro t-gold" vid="42">Our Philosophy</div>
+                <p vid="43">An uncompromising approach to primal cooking. We source exclusively from independent Albertan ranches, focusing on native breeds and rigorous dry-aging programs.</p>
+                <p vid="44">Fire is our primary medium. Ash, smoke, and embers are utilized not merely for theater, but to extract the profound, inherent flavors of exceptional regional produce. The space reflects this ethos: stripped back, structural, and definitively dark.</p>
+                <div style="margin-top: 3rem;" vid="45">
+                    <span class="t-micro" vid="46">EXECUTIVE CHEF</span><br vid="47">
+                    <span class="t-display" style="font-size: 0.9rem; letter-spacing: 0.1em; color: var(--text-primary);" vid="48">ELIAS VANDERBILT</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-section" vid="49">
+        <div class="menu-header" vid="50">
+            <div vid="51">
+                <div class="section-label t-micro t-gold" vid="52">Featured Cuts</div>
+                <h2 class="t-display" style="font-size: 2rem; letter-spacing: 0.15em;" vid="53">The Reserve</h2>
+            </div>
+            <div class="t-micro" style="text-align: right;" vid="54">
+                ALL STEAKS RESTED 15 MIN<br vid="55">SERVED À LA CARTE
+            </div>
+        </div>
+
+        <div class="menu-grid" vid="56">
+            
+            <div class="dish-item" vid="57">
+                <div class="dish-meta t-micro" vid="58">
+                    <span vid="59">CUT: 01</span>
+                    <span class="meta-tag" vid="60">65-DAY DRY AGED</span>
+                    <span class="meta-tag t-gold" vid="61">BONE-IN</span>
+                </div>
+                <div class="dish-header" vid="62">
+                    <h3 class="dish-title t-display" vid="63">Prime Tomahawk</h3>
+                    <span class="dish-price" vid="64">210</span>
+                </div>
+                <p class="dish-desc" vid="65">42oz. Sourced from Spring Creek Ranch. Grilled over white oak embers, finished with smoked bone marrow butter and finishing salt from the Pacific.</p>
+            </div>
+
+            
+            <div class="dish-item" vid="66">
+                <div class="dish-meta t-micro" vid="67">
+                    <span vid="68">CUT: 02</span>
+                    <span class="meta-tag" vid="69">WAGYU CROSS</span>
+                </div>
+                <div class="dish-header" vid="70">
+                    <h3 class="dish-title t-display" vid="71">Alberta Striploin</h3>
+                    <span class="dish-price" vid="72">95</span>
+                </div>
+                <p class="dish-desc" vid="73">14oz. Brant Lake Wagyu. Intense marbling yields an exceptionally rich texture. Charred over intense binchotan charcoal for a sharp, brittle crust.</p>
+            </div>
+
+            
+            <div class="dish-item" vid="74">
+                <div class="dish-meta t-micro" vid="75">
+                    <span vid="76">CUT: 03</span>
+                    <span class="meta-tag" vid="77">FORAGED</span>
+                </div>
+                <div class="dish-header" vid="78">
+                    <h3 class="dish-title t-display" vid="79">Ember-Roasted Venison</h3>
+                    <span class="dish-price" vid="80">78</span>
+                </div>
+                <p class="dish-desc" vid="81">Saddle of wild venison, pan-roasted with juniper and pine. Served alongside preserved summer chanterelles and a reduction of black garlic.</p>
+            </div>
+
+             
+             <div class="dish-item" vid="82">
+                <div class="dish-meta t-micro" vid="83">
+                    <span vid="84">SIDE: 01</span>
+                    <span class="meta-tag" vid="85">HEIRLOOM</span>
+                </div>
+                <div class="dish-header" vid="86">
+                    <h3 class="dish-title t-display" vid="87">Coal-Baked Roots</h3>
+                    <span class="dish-price" vid="88">24</span>
+                </div>
+                <p class="dish-desc" vid="89">Beets and parsnips buried directly in the hearth ash overnight. Peeled and dressed in aged sherry vinegar and toasted hazelnut oil.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer vid="90">
+        <div class="t-micro" vid="91">
+            © MMXIV THE CALGARY GRILLE<br vid="92">
+            ALL RIGHTS RESERVED
+        </div>
+        <div class="t-micro t-gold" vid="93">
+            RESERVATIONS HIGHLY RECOMMENDED
+        </div>
+    </footer>
+
+    <div class="coord-corner t-micro" vid="94">
+        LAT. 51.0447° N<br vid="95">
+        LONG. 114.0719° W
+    </div>
+
+
+</body></html>

@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservations — The Calgary Grille</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg:            #000000;
+      --bg-surface:    #0a0a0a;
+      --bg-elevated:   #111111;
+      --gold:          #d4af37;
+      --gold-muted:    #8c734b;
+      --gold-dim:      rgba(212,175,55,0.4);
+      --gold-hair:     rgba(212,175,55,0.15);
+      --amber:         #ff6b1a;
+      --amber-glow:    #b84e14;
+      --crimson:       #2a0808;
+      --text:          #e8e3d8;
+      --text-muted:    #8a857d;
+      --text-ghost:    #4a453e;
+      --font-serif:    'Cormorant Garamond', serif;
+      --font-sans:     'Montserrat', sans-serif;
+      --ease:          cubic-bezier(0.16, 1, 0.3, 1);
+      --pad:           4vw;
+      --max:           1600px;
+      --nav-h:         88px;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; line-height: 1.6; }
+    ::selection { background: var(--gold-dim); color: var(--bg); }
+    img { display: block; max-width: 100%; }
+
+    .t-micro { font-family: var(--font-sans); font-size: 0.62rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.22em; color: var(--text-muted); }
+    .t-nav { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text); text-decoration: none; transition: color 0.35s ease; }
+    .t-nav:hover { color: var(--gold); }
+    .t-display { font-family: var(--font-serif); font-weight: 300; line-height: 1.05; }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+    /* ============================================================ NAV ============================================================ */
+    #site-nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      display: flex; align-items: center;
+      padding: 0 var(--pad);
+      justify-content: space-between;
+      z-index: 200;
+      background: rgba(0,0,0,0.96);
+      border-bottom: 1px solid var(--gold-hair);
+    }
+    .nav-logo { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 400; letter-spacing: 0.04em; color: var(--gold); text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+    .nav-links a.active { color: var(--gold); }
+    .btn-reserve { border: 1px solid var(--gold-muted); padding: 0.65rem 1.8rem; background: transparent; cursor: pointer; position: relative; overflow: hidden; display: inline-block; text-decoration: none; }
+    .btn-reserve::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--gold-muted); transform: scaleY(0); transform-origin: bottom; transition: transform 0.6s var(--ease); z-index: -1; }
+    .btn-reserve:hover::before { transform: scaleY(1); }
+    .btn-reserve:hover { color: var(--bg) !important; }
+    .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .burger span { display: block; width: 22px; height: 1px; background: var(--text); transition: all 0.3s ease; }
+    .burger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    .mobile-menu { display: none; position: fixed; top: var(--nav-h); inset-inline: 0; background: rgba(0,0,0,0.97); border-top: 1px solid var(--gold-hair); flex-direction: column; z-index: 199; padding: 0 var(--pad); }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { color: var(--text-muted); text-decoration: none; font-family: var(--font-sans); font-size: 0.7rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.18em; padding: 1.2rem 0; border-bottom: 1px solid var(--gold-hair); transition: color 0.3s ease; }
+    .mobile-menu a:hover { color: var(--text); }
+    .mobile-menu a:last-child { border-bottom: none; color: var(--gold); padding-bottom: 2rem; }
+
+    /* ============================================================ PAGE HERO ============================================================ */
+    .page-hero {
+      position: relative;
+      height: 60vh;
+      min-height: 460px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      overflow: hidden;
+      margin-top: var(--nav-h);
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2370&auto=format&fit=crop');
+      background-size: cover; background-position: center;
+      opacity: 0.2; z-index: 0;
+    }
+    .page-hero-overlay {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.78) 60%, rgba(0,0,0,0.97) 100%);
+      z-index: 1;
+    }
+    .page-hero-glow {
+      position: absolute; bottom: -30%; left: 50%; transform: translateX(-50%);
+      width: 60vw; height: 60vw; max-width: 700px;
+      background: radial-gradient(circle, var(--amber) 0%, var(--amber-glow) 20%, var(--crimson) 50%, transparent 70%);
+      opacity: 0.16; mix-blend-mode: screen; filter: blur(80px); z-index: 2; pointer-events: none;
+    }
+    .page-hero-content { position: relative; z-index: 10; text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .page-hero-intro { margin-bottom: 2rem; letter-spacing: 0.5em; color: var(--text-ghost); }
+    .page-logo-frame {
+      border: 2px solid var(--gold);
+      padding: 2.2rem 4.5rem;
+      display: flex; flex-direction: column; align-items: center;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      position: relative;
+    }
+    .page-logo-frame::before, .page-logo-frame::after {
+      content: ''; position: absolute; width: 10px; height: 10px;
+      border-color: var(--gold); border-style: solid;
+    }
+    .page-logo-frame::before { top: -5px; left: -5px; border-width: 2px 0 0 2px; }
+    .page-logo-frame::after  { bottom: -5px; right: -5px; border-width: 0 2px 2px 0; }
+    .page-title { font-family: var(--font-sans); font-size: clamp(1.6rem, 4vw, 3rem); font-weight: 700; text-transform: uppercase; letter-spacing: 0.35em; color: var(--gold); text-align: center; }
+
+    /* ============================================================ SECTION LABEL ============================================================ */
+    .section-label { display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem; color: var(--gold); }
+    .section-label::before { content: ''; width: 14px; height: 1px; background: var(--gold); }
+
+    /* ============================================================ RESERVATION SECTION ============================================================ */
+    .res-section { padding: 8rem 0; background: var(--bg-surface); }
+
+    .res-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 8vw;
+      align-items: start;
+    }
+
+    .res-intro { position: sticky; top: calc(var(--nav-h) + 2rem); }
+
+    .res-intro-title {
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+    }
+    .res-intro-title i { color: var(--gold-muted); font-style: italic; }
+
+    .res-intro p {
+      font-size: 0.86rem;
+      line-height: 1.9;
+      color: var(--text-muted);
+      font-weight: 300;
+      max-width: 40ch;
+      margin-bottom: 2.5rem;
+    }
+
+    .res-note {
+      padding: 1.5rem;
+      border: 1px solid var(--gold-hair);
+      border-left: 2px solid var(--gold-muted);
+    }
+    .res-note p {
+      font-size: 0.75rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      font-weight: 300;
+      margin: 0;
+    }
+
+    /* Form */
+    .res-form { width: 100%; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem; }
+    .form-group:last-of-type { margin-bottom: 0; }
+
+    .form-label {
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+    }
+
+    .form-field {
+      width: 100%;
+      background: #1a1a1a;
+      border: 1px solid rgba(212,175,55,0.4);
+      padding: 1rem 0.8rem;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 0;
+    }
+    .form-field::placeholder { color: var(--text-ghost); }
+    .form-field:focus {
+      border-color: rgba(212,175,55,0.8);
+      background: #1f1c17;
+      box-shadow: 0 0 0 1px rgba(212,175,55,0.12), inset 0 0 20px rgba(212,175,55,0.03);
+    }
+    select.form-field {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238c734b' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+    textarea.form-field { resize: vertical; min-height: 120px; line-height: 1.7; }
+
+    .form-submit {
+      margin-top: 2.5rem;
+      width: 100%;
+      padding: 1.2rem 2rem;
+      background: transparent;
+      border: 1px solid var(--gold-muted);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.4s ease;
+    }
+    .form-submit::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: var(--gold-muted);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.6s var(--ease);
+      z-index: -1;
+    }
+    .form-submit:hover::before { transform: scaleY(1); }
+    .form-submit:hover { color: var(--bg); }
+
+    .form-success {
+      display: none;
+      margin-top: 2rem;
+      padding: 1.5rem;
+      border: 1px solid var(--gold-hair);
+      border-left: 2px solid var(--gold);
+      font-size: 0.78rem;
+      color: var(--gold);
+      line-height: 1.8;
+      letter-spacing: 0.05em;
+    }
+
+    /* ============================================================ CONTACT SECTION ============================================================ */
+    .contact-section { padding: 8rem 0; background: var(--bg); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--gold-hair);
+      border: 1px solid var(--gold-hair);
+    }
+
+    .contact-block {
+      background: var(--bg);
+      padding: 3.5rem;
+      transition: background 0.3s ease;
+    }
+    .contact-block:hover { background: var(--bg-surface); }
+
+    .contact-block-label {
+      display: flex; align-items: center; gap: 0.8rem;
+      margin-bottom: 2rem; color: var(--gold);
+      font-size: 0.6rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.2em;
+    }
+    .contact-block-label::before { content: ''; width: 10px; height: 1px; background: var(--gold); }
+
+    .contact-block-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .contact-block p,
+    .contact-block address {
+      font-size: 0.82rem;
+      line-height: 2.1;
+      color: var(--text-muted);
+      font-weight: 300;
+      font-style: normal;
+    }
+
+    .contact-block a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .contact-block a:hover { color: var(--gold); }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-size: 0.78rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: var(--text-muted); font-weight: 300; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.65rem; }
+    .hours-time { color: var(--text); font-weight: 300; font-size: 0.78rem; }
+    .hours-closed { color: var(--text-ghost); }
+
+    /* ============================================================ MAP SECTION ============================================================ */
+    .map-section { background: var(--bg-surface); padding: 6rem 0 8rem; }
+
+    .map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 2rem;
+      margin-bottom: 3rem;
+      border-bottom: 1px solid var(--gold-hair);
+    }
+
+    .map-placeholder {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 21/6;
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold-hair);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Decorative map grid lines */
+    .map-placeholder::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(212,175,55,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,175,55,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .map-placeholder::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 35% 55%, rgba(212,175,55,0.08) 0%, transparent 55%);
+    }
+
+    .map-inner {
+      position: relative; z-index: 2;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 1.2rem;
+    }
+
+    .map-pin {
+      width: 2px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      position: relative;
+    }
+    .map-pin::before {
+      content: '';
+      position: absolute;
+      top: -6px; left: 50%;
+      transform: translateX(-50%);
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 20px rgba(212,175,55,0.6);
+    }
+
+    .map-address-block {
+      padding: 1.2rem 2rem;
+      background: rgba(0,0,0,0.75);
+      border: 1px solid var(--gold-hair);
+      backdrop-filter: blur(8px);
+    }
+    .map-address-block p {
+      font-size: 0.7rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 300;
+    }
+    .map-address-block p strong {
+      display: block;
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    /* ============================================================ FOOTER ============================================================ */
+    footer { background: var(--bg); border-top: 1px solid var(--gold-hair); padding: 5rem 0 2.5rem; text-align: center; }
+    .footer-logo { font-family: var(--font-serif); font-size: 2.8rem; font-weight: 300; color: var(--gold); display: block; margin-bottom: 2rem; text-decoration: none; transition: opacity 0.3s ease; }
+    .footer-logo:hover { opacity: 0.75; }
+    .footer-links { display: flex; justify-content: center; gap: 2.5rem; margin-bottom: 2.5rem; }
+    .footer-address { font-size: 0.72rem; line-height: 2.2; color: var(--text-ghost); font-weight: 300; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 2rem; }
+    .footer-copy { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.2em; color: #2a2a2a; }
+
+    .coord-corner { position: fixed; bottom: 2rem; right: var(--pad); text-align: right; z-index: 150; line-height: 2; letter-spacing: 0.2em; pointer-events: none; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+    .reveal.vis { opacity: 1; transform: translateY(0); }
+    .reveal.d1 { transition-delay: 0.1s; }
+    .reveal.d2 { transition-delay: 0.2s; }
+    .reveal.d3 { transition-delay: 0.3s; }
+
+    /* ============================================================ RESPONSIVE ============================================================ */
+    @media (max-width: 1100px) {
+      .res-grid { grid-template-columns: 1fr; gap: 5rem; }
+      .res-intro { position: static; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .map-placeholder { aspect-ratio: 16/7; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .burger { display: flex; }
+      .res-section, .contact-section, .map-section { padding: 5rem 0 6rem; }
+      .contact-block { padding: 2.5rem; }
+      .coord-corner { display: none; }
+      .map-placeholder { aspect-ratio: 4/3; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="site-nav">
+  <a href="index.html" class="nav-logo">CG.</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="t-nav">The Grille</a></li>
+    <li><a href="menu.html" class="t-nav">The Menu</a></li>
+    <li><a href="reservations.html" class="t-nav">Contact</a></li>
+    <li><a href="reservations.html" class="t-nav btn-reserve active">Reservations</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">The Grille</a>
+  <a href="menu.html">The Menu</a>
+  <a href="reservations.html">Contact</a>
+  <a href="reservations.html">Reservations</a>
+</div>
+
+<!-- PAGE HERO -->
+<header class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-glow"></div>
+  <div class="page-hero-content">
+    <p class="page-hero-intro t-micro">The Calgary Grille &nbsp;&mdash;&nbsp; MMXIV</p>
+    <div class="page-logo-frame">
+      <h1 class="page-title">Reservations</h1>
+    </div>
+  </div>
+</header>
+
+<!-- RESERVATION FORM -->
+<section class="res-section">
+  <div class="wrap">
+    <div class="res-grid">
+
+      <!-- Intro / sticky sidebar -->
+      <div class="res-intro reveal">
+        <div class="section-label t-micro">Reserve Your Table</div>
+        <h2 class="res-intro-title t-display">
+          An evening<br>worth <i>anticipating.</i>
+        </h2>
+        <p>
+          Reservations are highly recommended and can be made up to 30 days in advance. For parties of seven or more, or for private dining enquiries, please contact us directly.
+        </p>
+        <p>
+          We will hold your reservation for 15 minutes past the booking time. Cancellations within 24 hours may be subject to a per-person fee.
+        </p>
+        <div class="res-note">
+          <p>
+            For same-day availability or urgent requests, please call us at<br>
+            <strong style="color:var(--text); font-weight:500;">+1 (403) 555-0192</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="reveal d1">
+        <form class="res-form" id="resForm" novalidate>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="res-date">Date</label>
+              <input class="form-field" type="date" id="res-date" name="date" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="res-time">Preferred Time</label>
+              <select class="form-field" id="res-time" name="time" required>
+                <option value="" disabled selected>Select a time</option>
+                <option>5:00 PM</option>
+                <option>5:30 PM</option>
+                <option>6:00 PM</option>
+                <option>6:30 PM</option>
+                <option>7:00 PM</option>
+                <option>7:30 PM</option>
+                <option>8:00 PM</option>
+                <option>8:30 PM</option>
+                <option>9:00 PM</option>
+                <option>9:30 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="res-party">Party Size</label>
+              <select class="form-field" id="res-party" name="party" required>
+                <option value="" disabled selected>Number of guests</option>
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+                <option value="6">6 Guests</option>
+                <option value="7+">7+ Guests (contact us)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="res-name">Full Name</label>
+              <input class="form-field" type="text" id="res-name" name="name" placeholder="Your full name" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="res-email">Email Address</label>
+            <input class="form-field" type="email" id="res-email" name="email" placeholder="your@email.com" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="res-phone">Phone Number</label>
+            <input class="form-field" type="tel" id="res-phone" name="phone" placeholder="+1 (403) 000-0000" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="res-requests">Special Requests</label>
+            <textarea
+              class="form-field"
+              id="res-requests"
+              name="requests"
+              placeholder="Dietary requirements, allergies, celebrations, seating preferences…"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="form-submit" id="formSubmit">
+            Request Reservation
+          </button>
+
+          <div class="form-success" id="formSuccess">
+            Your reservation request has been received. We will confirm your booking via email within two hours. We look forward to welcoming you.
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT INFO -->
+<section class="contact-section">
+  <div class="wrap">
+
+    <div class="section-label t-micro reveal">Contact &amp; Hours</div>
+
+    <div class="contact-grid reveal d1">
+
+      <!-- Location -->
+      <div class="contact-block">
+        <div class="contact-block-label">Find Us</div>
+        <h3 class="contact-block-title">Stephen Avenue,<br>Downtown Calgary</h3>
+        <address>
+          123 Stephen Avenue SW<br>
+          Calgary, Alberta<br>
+          T2P 1C5<br><br>
+          <a href="tel:+14035550192">+1 (403) 555-0192</a><br>
+          <a href="mailto:reservations@thecalgarygrille.com">reservations@thecalgarygrille.com</a>
+        </address>
+      </div>
+
+      <!-- Hours -->
+      <div class="contact-block">
+        <div class="contact-block-label">Hours of Service</div>
+        <h3 class="contact-block-title">Dinner, nightly<br>except Sunday</h3>
+        <div>
+          <div class="hours-row">
+            <span class="hours-day">Monday &ndash; Thursday</span>
+            <span class="hours-time">5:00 pm &ndash; 10:00 pm</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Friday</span>
+            <span class="hours-time">5:00 pm &ndash; 11:00 pm</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Saturday</span>
+            <span class="hours-time">5:00 pm &ndash; 11:00 pm</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Sunday</span>
+            <span class="hours-time hours-closed">Closed</span>
+          </div>
+          <div class="hours-row" style="margin-top:1rem;">
+            <span class="hours-day">Private Dining</span>
+            <span class="hours-time">By Arrangement</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dress & Policy -->
+      <div class="contact-block">
+        <div class="contact-block-label">Dining Notes</div>
+        <h3 class="contact-block-title">What to<br>expect</h3>
+        <p>
+          Smart casual attire requested. The room is designed for intimacy — we do not accommodate parties larger than eight in the main dining room.<br><br>
+          Parking is available beneath Fifth Avenue Place, one block north. Valet service is available Thursday through Saturday.<br><br>
+          The Calgary Grille accommodates most dietary requirements with advance notice.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map-section">
+  <div class="wrap">
+    <div class="map-header reveal">
+      <div>
+        <div class="section-label t-micro">Location</div>
+        <h2 class="t-display" style="font-size: clamp(2rem, 4vw, 3.2rem); color: var(--text);">Find The Grille</h2>
+      </div>
+      <div class="t-micro" style="text-align: right; line-height: 2;">
+        51.0447&deg; N &nbsp;&mdash;&nbsp; 114.0719&deg; W<br>
+        Stephen Avenue SW, Calgary
+      </div>
+    </div>
+
+    <div class="map-placeholder reveal d1">
+      <div class="map-inner">
+        <div class="map-pin"></div>
+        <div class="map-address-block">
+          <p>
+            <strong>The Calgary Grille</strong>
+            123 Stephen Avenue SW &nbsp;&mdash;&nbsp; Calgary, Alberta T2P 1C5
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <p class="t-micro" style="margin-top: 1.5rem; text-align: center; opacity: 0.5;">
+      Google Maps integration available on production deployment
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <a href="index.html" class="footer-logo">The Calgary Grille</a>
+    <nav class="footer-links">
+      <a href="index.html" class="t-nav">The Grille</a>
+      <a href="menu.html" class="t-nav">The Menu</a>
+      <a href="reservations.html" class="t-nav">Reservations</a>
+      <a href="#" class="t-nav">Instagram</a>
+      <a href="#" class="t-nav">Press</a>
+    </nav>
+    <p class="footer-address">
+      123 Stephen Avenue SW &nbsp;&mdash;&nbsp; Calgary, Alberta T2P 1C5<br>
+      Mon &ndash; Thu &nbsp;5 pm &ndash; 10 pm &nbsp;&nbsp;|&nbsp;&nbsp; Fri &ndash; Sat &nbsp;5 pm &ndash; 11 pm &nbsp;&nbsp;|&nbsp;&nbsp; Sunday Closed
+    </p>
+    <p class="footer-copy">&copy; MMXIV &nbsp; The Calgary Grille &nbsp;&mdash;&nbsp; All Rights Reserved</p>
+  </div>
+</footer>
+
+<div class="coord-corner t-micro">
+  LAT. 51.0447&deg; N<br>
+  LONG. 114.0719&deg; W
+</div>
+
+<script>
+  // Burger
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      burger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+  }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Form
+  const form = document.getElementById('resForm');
+  const submitBtn = document.getElementById('formSubmit');
+  const successMsg = document.getElementById('formSuccess');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    submitBtn.textContent = 'Sending Request…';
+    submitBtn.disabled = true;
+    submitBtn.style.opacity = '0.6';
+    setTimeout(() => {
+      form.querySelectorAll('.form-field').forEach(f => { if (f.tagName !== 'SELECT') f.value = ''; });
+      submitBtn.style.display = 'none';
+      successMsg.style.display = 'block';
+    }, 1400);
+  });
+</script>
+</body>
+</html>

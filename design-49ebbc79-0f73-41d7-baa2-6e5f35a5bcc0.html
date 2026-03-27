@@ -1,0 +1,751 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">The Calgary Grille | Upscale Dining</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&amp;family=Montserrat:wght@300;400;500&amp;display=swap" rel="stylesheet" vid="7">
+    
+    <style vid="8">
+        :root {
+            --black-absolute: #000000;
+            --black-surface: #0a0a0a;
+            --black-elevated: #111111;
+            
+            --gold-bright: #d4af37;
+            --gold-muted: #8c734b;
+            --gold-dim: rgba(212, 175, 55, 0.4);
+            --gold-hairline: rgba(212, 175, 55, 0.15);
+            
+            --amber-core: #ff6b1a;
+            --amber-glow: #b84e14;
+            --crimson-shadow: #2a0808;
+            
+            --text-main: #e8e3d8;
+            --text-muted: #8a857d;
+            
+            --font-display: 'Cormorant Garamond', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            
+            --ease-slow: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--black-absolute);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        ::selection {
+            background: var(--gold-dim);
+            color: var(--black-absolute);
+        }
+
+        
+        .serif { font-family: var(--font-display); }
+        .sans { font-family: var(--font-sans); }
+        
+        .t-micro {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .t-nav {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-main);
+            text-decoration: none;
+            transition: color 0.4s ease;
+        }
+        
+        .t-nav:hover { color: var(--gold-bright); }
+
+        .t-display-huge {
+            font-family: var(--font-display);
+            font-size: clamp(4rem, 8vw, 9rem);
+            font-weight: 300;
+            line-height: 0.9;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+
+        .t-display-medium {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 300;
+            line-height: 1.1;
+        }
+
+        .t-body {
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        
+        .container {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 4vw;
+        }
+
+        .hairline-top { border-top: 1px solid var(--gold-hairline); }
+        .hairline-bottom { border-bottom: 1px solid var(--gold-hairline); }
+        .hairline-left { border-left: 1px solid var(--gold-hairline); }
+
+        
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 4vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            color: var(--gold-bright);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .btn-reserve {
+            border: 1px solid var(--gold-muted);
+            padding: 0.75rem 2rem;
+            background: transparent;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-reserve::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--gold-muted);
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.6s var(--ease-slow);
+            z-index: -1;
+        }
+
+        .btn-reserve:hover::before {
+            transform: scaleY(1);
+        }
+        .btn-reserve:hover {
+            color: var(--black-absolute);
+        }
+
+        
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 800px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        
+        .hero-glow {
+            position: absolute;
+            bottom: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80vw;
+            height: 80vw;
+            max-width: 1000px;
+            max-height: 1000px;
+            background: radial-gradient(circle, var(--amber-core) 0%, var(--amber-glow) 20%, var(--crimson-shadow) 50%, transparent 70%);
+            opacity: 0.4;
+            mix-blend-mode: screen;
+            filter: blur(80px);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-meta::before, .hero-meta::after {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--gold-hairline);
+        }
+
+        .hero-title-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-title {
+            color: var(--text-main);
+            text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            position: relative;
+            z-index: 2;
+        }
+
+        
+        .hero-frame {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 35vw;
+            height: 55vh;
+            border: 1px solid var(--gold-hairline);
+            z-index: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-frame::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            box-shadow: inset 0 0 100px rgba(0,0,0,0.9);
+            z-index: 2;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+            transform: scale(1.05);
+            transition: transform 10s ease-out;
+            
+        }
+        
+        .hero:hover .hero-image {
+            transform: scale(1);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            z-index: 10;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--gold-muted), transparent);
+        }
+
+        
+        .about {
+            padding: 12rem 0;
+            position: relative;
+            background: var(--black-surface);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 4fr 5fr;
+            gap: 8vw;
+            align-items: center;
+        }
+
+        .about-image-container {
+            position: relative;
+            padding-right: 2rem;
+            padding-bottom: 2rem;
+        }
+
+        .about-image-container::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 80%;
+            height: 80%;
+            border: 1px solid var(--gold-muted);
+            z-index: 0;
+        }
+
+        .about-img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+            filter: grayscale(20%) contrast(1.2);
+        }
+
+        .about-content {
+            position: relative;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            color: var(--gold-bright);
+        }
+        
+        .section-label::before {
+            content: '';
+            width: 12px;
+            height: 1px;
+            background: var(--gold-bright);
+        }
+
+        .about-title {
+            margin-bottom: 2rem;
+            color: var(--text-main);
+        }
+
+        .about-title i {
+            color: var(--gold-muted);
+            font-style: italic;
+        }
+
+        .about-text {
+            max-width: 80%;
+        }
+
+        .drop-cap {
+            float: left;
+            font-family: var(--font-display);
+            font-size: 5rem;
+            line-height: 0.8;
+            padding-right: 1rem;
+            padding-top: 0.5rem;
+            color: var(--gold-bright);
+        }
+
+        .sys-data {
+            margin-top: 4rem;
+            display: flex;
+            gap: 3rem;
+            padding-top: 2rem;
+        }
+
+        .sys-data-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .sys-data-val {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--text-main);
+        }
+
+        
+        .collection {
+            padding: 8rem 0 12rem;
+            position: relative;
+        }
+
+        .collection-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 8rem;
+            padding-bottom: 2rem;
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            row-gap: 8rem;
+        }
+
+        
+        .dish-card:nth-child(1) { grid-column: 1 / 8; }
+        
+        
+        .dish-card:nth-child(2) { 
+            grid-column: 8 / 13; 
+            margin-top: 10rem;
+        }
+        
+        
+        .dish-card:nth-child(3) { 
+            grid-column: 3 / 10;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .dish-card {
+            position: relative;
+            group: dish;
+        }
+
+        .dish-img-wrap {
+            position: relative;
+            overflow: hidden;
+            background: var(--black-elevated);
+        }
+
+        .dish-card:nth-child(1) .dish-img-wrap { aspect-ratio: 16/9; }
+        .dish-card:nth-child(2) .dish-img-wrap { aspect-ratio: 3/4; }
+        .dish-card:nth-child(3) .dish-img-wrap { aspect-ratio: 1/1; }
+
+        .dish-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            transition: transform 1.5s var(--ease-slow), opacity 1.5s var(--ease-slow);
+        }
+
+        .dish-card:hover .dish-img {
+            transform: scale(1.03);
+            opacity: 1;
+        }
+
+        
+        .dish-card:nth-child(2)::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            right: -20%;
+            width: 80%;
+            height: 60%;
+            background: radial-gradient(circle, var(--amber-glow) 0%, transparent 70%);
+            opacity: 0.15;
+            mix-blend-mode: screen;
+            filter: blur(60px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .dish-meta {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            z-index: 2;
+            background: rgba(0,0,0,0.6);
+            padding: 0.5rem 1rem;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .dish-number {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            line-height: 0.8;
+            color: var(--gold-dim);
+            position: absolute;
+            top: -2rem;
+            right: -2rem;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .dish-info {
+            padding-top: 2rem;
+        }
+
+        .dish-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        
+        .dish-price {
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            color: var(--gold-muted);
+            letter-spacing: 0.05em;
+        }
+
+        .dish-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            max-width: 80%;
+            margin-bottom: 1.5rem;
+        }
+
+        .dish-ingredients {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .ingredient-tag {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.2rem 0.6rem;
+            border: 1px solid var(--gold-hairline);
+            color: var(--text-muted);
+        }
+
+        
+        footer {
+            padding: 6rem 0 2rem;
+            background: var(--black-absolute);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: var(--gold-bright);
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .copyright {
+            color: #444;
+        }
+
+        
+        @media (max-width: 1024px) {
+            .t-display-huge { font-size: 5rem; }
+            .about-grid { grid-template-columns: 1fr; gap: 4rem; }
+            .collection-grid { display: flex; flex-direction: column; gap: 6rem; }
+            .dish-card:nth-child(n) { margin-top: 0; }
+            .dish-card:nth-child(3) { grid-template-columns: 1fr; gap: 2rem; }
+            .hero-frame { width: 60vw; height: 40vh; }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <nav vid="10">
+        <a href="#" class="nav-logo" vid="11">CG.</a>
+        <div class="nav-links" vid="12">
+            <a href="#" class="t-nav" vid="13">Philosophy</a>
+            <a href="#" class="t-nav" vid="14">The Collection</a>
+            <a href="#" class="t-nav" vid="15">Private Dining</a>
+            <button class="btn-reserve t-nav" vid="16">Reservations</button>
+        </div>
+    </nav>
+
+    <section class="hero" vid="17">
+        <div class="hero-glow" vid="18"></div>
+        
+        <div class="hero-frame" vid="19">
+            
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Searing prime cut" class="hero-image" vid="20">
+        </div>
+
+        <div class="hero-content" vid="21">
+            <div class="hero-meta t-micro" vid="22">
+                <span vid="23">EST. 2024</span>
+                <span vid="24">DOWNTOWN CALGARY</span>
+                <span vid="25">51.0447° N, 114.0719° W</span>
+            </div>
+            
+            <div class="hero-title-wrapper" vid="26">
+                <h1 class="hero-title t-display-huge" vid="27">The Calgary<br vid="28">Grille</h1>
+            </div>
+        </div>
+
+        <div class="scroll-indicator" vid="29">
+            <span class="t-micro" vid="30">Descend</span>
+            <div class="scroll-line" vid="31"></div>
+        </div>
+    </section>
+
+    <section class="about container" vid="32">
+        <div class="about-grid" vid="33">
+            <div class="about-image-container" vid="34">
+                
+                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Restaurant interior" class="about-img" vid="35">
+            </div>
+            
+            <div class="about-content" vid="36">
+                <div class="section-label t-micro" vid="37">Our Philosophy</div>
+                <h2 class="about-title t-display-medium" vid="38">Primal Elements,<br vid="39"><i vid="40">Refined.</i></h2>
+                
+                <div class="about-text" vid="41">
+                    <p class="t-body" vid="42">
+                        <span class="drop-cap" vid="43">A</span>t the intersection of raw power and delicate precision lies our culinary ethos. We source the absolute finest cuts from independent Alberta producers, subjecting them to the uncompromising heat of open hardwood embers. It is a study in contrasts—the violent sear of the flame giving way to a melting, opulent center. 
+                    </p>
+                    <br vid="44">
+                    <p class="t-body" vid="45">
+                        Designed as a sanctuary from the pale light of the modern city, the dining room invites a descent into an atmosphere of velvet shadows and amber illumination. Here, every detail, from the weight of the silver to the geometry of the plate, is calibrated for an intoxicating experience.
+                    </p>
+                </div>
+
+                <div class="sys-data hairline-top" vid="46">
+                    <div class="sys-data-item" vid="47">
+                        <span class="t-micro" vid="48">Wood</span>
+                        <span class="sys-data-val" vid="49">Birch &amp; Oak</span>
+                    </div>
+                    <div class="sys-data-item hairline-left" style="padding-left: 3rem;" vid="50">
+                        <span class="t-micro" vid="51">Aging</span>
+                        <span class="sys-data-val" vid="52">45 Days</span>
+                    </div>
+                    <div class="sys-data-item hairline-left" style="padding-left: 3rem;" vid="53">
+                        <span class="t-micro" vid="54">Capacity</span>
+                        <span class="sys-data-val" vid="55">Intimate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="collection container" vid="56">
+        <div class="collection-header hairline-bottom" vid="57">
+            <div vid="58">
+                <div class="section-label t-micro" vid="59">Menu Rev. IV</div>
+                <h2 class="t-display-medium" vid="60">The Collection</h2>
+            </div>
+            <a href="#" class="t-nav" style="border-bottom: 1px solid var(--gold-muted); padding-bottom: 0.5rem;" vid="61">View Full Dossier</a>
+        </div>
+
+        <div class="collection-grid" vid="62">
+            
+            
+            <div class="dish-card" vid="63">
+                <div class="dish-number" vid="64">01</div>
+                <div class="dish-img-wrap" vid="65">
+                    <div class="dish-meta" vid="66">
+                        <span class="t-micro" style="color: var(--gold-bright);" vid="67">Signature</span>
+                        <span class="t-micro" style="font-size: 0.55rem;" vid="68">Plate 14B</span>
+                    </div>
+                    
+                    <img src="https://images.unsplash.com/photo-1558030006-450675393462?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="Tomahawk Ribeye" class="dish-img" vid="69">
+                </div>
+                <div class="dish-info" vid="70">
+                    <h3 class="dish-title" vid="71">Bone-In Tomahawk <span class="dish-price" vid="72">185</span></h3>
+                    <p class="dish-desc" vid="73">A masterpiece of butchery. Fourty-five day dry-aged Alberta prime, kissed by white oak smoke and finished with a wild mushroom demi-glace. Carved table-side.</p>
+                    <div class="dish-ingredients" vid="74">
+                        <span class="ingredient-tag" vid="75">Prime Beef</span>
+                        <span class="ingredient-tag" vid="76">White Oak</span>
+                        <span class="ingredient-tag" vid="77">Chanterelle</span>
+                        <span class="ingredient-tag" vid="78">Truffle</span>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="dish-card" vid="79">
+                <div class="dish-number" vid="80">02</div>
+                <div class="dish-img-wrap" vid="81">
+                    
+                    <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Osetra Caviar" class="dish-img" vid="82">
+                </div>
+                <div class="dish-info" vid="83">
+                    <h3 class="dish-title" vid="84">Imperial Osetra <span class="dish-price" vid="85">220</span></h3>
+                    <p class="dish-desc" vid="86">A study in saline perfection. Sourced directly from sustainable Caspian fisheries, presented over crushed black ice with traditional accoutrements and mother of pearl.</p>
+                    <div class="dish-ingredients" vid="87">
+                        <span class="ingredient-tag" vid="88">Osetra</span>
+                        <span class="ingredient-tag" vid="89">Blini</span>
+                        <span class="ingredient-tag" vid="90">Crème Fraîche</span>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="dish-card" vid="91">
+                <div class="dish-img-wrap" vid="92">
+                    <div class="dish-meta" vid="93">
+                        <span class="t-micro" style="color: var(--gold-bright);" vid="94">Aperitif</span>
+                    </div>
+                    
+                    <img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Smoked Old Fashioned" class="dish-img" vid="95">
+                </div>
+                <div class="dish-info" vid="96">
+                    <div class="dish-number" style="position: relative; top: 0; right: 0; text-align: left; margin-bottom: 1rem;" vid="97">03</div>
+                    <h3 class="dish-title" vid="98">Midnight Smokescreen <span class="dish-price" vid="99">34</span></h3>
+                    <p class="dish-desc" vid="100">An intoxicating elixir. High-rye bourbon poured over a single hand-carved ice sphere, infused with the captured smoke of charred cherrywood. Served under a glass cloche.</p>
+                    <div class="dish-ingredients" vid="101">
+                        <span class="ingredient-tag" vid="102">Rye Bourbon</span>
+                        <span class="ingredient-tag" vid="103">Cherrywood</span>
+                        <span class="ingredient-tag" vid="104">Angostura</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="hairline-top" vid="105">
+        <div class="container" vid="106">
+            <a href="#" class="footer-logo" vid="107">The Calgary Grille</a>
+            <div class="footer-links" vid="108">
+                <a href="#" class="t-nav" vid="109">Instagram</a>
+                <a href="#" class="t-nav" vid="110">Press</a>
+                <a href="#" class="t-nav" vid="111">Careers</a>
+                <a href="#" class="t-nav" vid="112">Contact</a>
+            </div>
+            <div class="t-micro copyright" vid="113">
+                © 2024 THE CALGARY GRILLE. ALL RIGHTS RESERVED. <br vid="114">
+                <span style="color: #222; margin-top: 1rem; display: block;" vid="115">DESIGNED FOR THE SHADOWS.</span>
+            </div>
+        </div>
+    </footer>
+
+
+</body></html>

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Menu — The Calgary Grille</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg:            #000000;
+      --bg-surface:    #0a0a0a;
+      --bg-elevated:   #111111;
+      --gold:          #d4af37;
+      --gold-muted:    #8c734b;
+      --gold-dim:      rgba(212,175,55,0.4);
+      --gold-hair:     rgba(212,175,55,0.15);
+      --amber:         #ff6b1a;
+      --amber-glow:    #b84e14;
+      --crimson:       #2a0808;
+      --text:          #e8e3d8;
+      --text-muted:    #8a857d;
+      --text-ghost:    #4a453e;
+      --font-serif:    'Cormorant Garamond', serif;
+      --font-sans:     'Montserrat', sans-serif;
+      --ease:          cubic-bezier(0.16, 1, 0.3, 1);
+      --pad:           4vw;
+      --max:           1600px;
+      --nav-h:         88px;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    ::selection { background: var(--gold-dim); color: var(--bg); }
+    img { display: block; max-width: 100%; }
+
+    .t-micro {
+      font-family: var(--font-sans);
+      font-size: 0.62rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+    }
+    .t-nav {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.35s ease;
+    }
+    .t-nav:hover { color: var(--gold); }
+    .t-display { font-family: var(--font-serif); font-weight: 300; line-height: 1.05; }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+    /* ============================================================ NAV ============================================================ */
+    #site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--pad);
+      justify-content: space-between;
+      z-index: 200;
+      background: rgba(0,0,0,0.96);
+      border-bottom: 1px solid var(--gold-hair);
+      transition: background 0.4s ease;
+    }
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+    .nav-links a.active { color: var(--gold); }
+    .btn-reserve {
+      border: 1px solid var(--gold-muted);
+      padding: 0.65rem 1.8rem;
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-reserve::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: var(--gold-muted);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.6s var(--ease);
+      z-index: -1;
+    }
+    .btn-reserve:hover::before { transform: scaleY(1); }
+    .btn-reserve:hover { color: var(--bg) !important; }
+    .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .burger span { display: block; width: 22px; height: 1px; background: var(--text); transition: all 0.3s ease; }
+    .burger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    .mobile-menu { display: none; position: fixed; top: var(--nav-h); inset-inline: 0; background: rgba(0,0,0,0.97); border-top: 1px solid var(--gold-hair); flex-direction: column; z-index: 199; padding: 0 var(--pad); }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { color: var(--text-muted); text-decoration: none; font-family: var(--font-sans); font-size: 0.7rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.18em; padding: 1.2rem 0; border-bottom: 1px solid var(--gold-hair); transition: color 0.3s ease; }
+    .mobile-menu a:hover { color: var(--text); }
+    .mobile-menu a:last-child { border-bottom: none; color: var(--gold); padding-bottom: 2rem; }
+
+    /* ============================================================ PAGE HERO ============================================================ */
+    .page-hero {
+      position: relative;
+      height: 60vh;
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-top: var(--nav-h);
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2370&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.22;
+      z-index: 0;
+    }
+    .page-hero-overlay {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.75) 60%, rgba(0,0,0,0.97) 100%);
+      z-index: 1;
+    }
+    .page-hero-glow {
+      position: absolute;
+      bottom: -30%; left: 50%;
+      transform: translateX(-50%);
+      width: 60vw; height: 60vw;
+      max-width: 700px;
+      background: radial-gradient(circle, var(--amber) 0%, var(--amber-glow) 20%, var(--crimson) 50%, transparent 70%);
+      opacity: 0.18;
+      mix-blend-mode: screen;
+      filter: blur(80px);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .page-hero-content {
+      position: relative; z-index: 10;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .page-hero-intro { margin-bottom: 2rem; letter-spacing: 0.5em; color: var(--text-ghost); }
+    .page-logo-frame {
+      border: 2px solid var(--gold);
+      padding: 2.2rem 4.5rem;
+      display: flex; flex-direction: column; align-items: center;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      position: relative;
+    }
+    .page-logo-frame::before, .page-logo-frame::after {
+      content: ''; position: absolute;
+      width: 10px; height: 10px;
+      border-color: var(--gold); border-style: solid;
+    }
+    .page-logo-frame::before { top: -5px; left: -5px; border-width: 2px 0 0 2px; }
+    .page-logo-frame::after  { bottom: -5px; right: -5px; border-width: 0 2px 2px 0; }
+    .page-title {
+      font-family: var(--font-sans);
+      font-size: clamp(1.6rem, 4vw, 3rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    /* ============================================================ SECTION LABEL ============================================================ */
+    .section-label {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 2.5rem; color: var(--gold);
+    }
+    .section-label::before { content: ''; width: 14px; height: 1px; background: var(--gold); }
+
+    /* ============================================================ MENU CONTENT ============================================================ */
+    .menu-content { padding: 8rem 0 10rem; }
+
+    /* Category block */
+    .menu-category { margin-bottom: 8rem; }
+    .menu-category:last-child { margin-bottom: 0; }
+
+    .cat-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-bottom: 1.5rem;
+      margin-bottom: 4rem;
+      border-bottom: 1px solid var(--gold-hair);
+    }
+    .cat-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1;
+    }
+    .cat-note { text-align: right; line-height: 2; }
+
+    /* Featured dish (with photo) */
+    .dish-featured {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 3.5rem;
+      align-items: center;
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .dish-featured:last-of-type { border-bottom: none; }
+
+    .dish-thumb {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-elevated);
+      aspect-ratio: 4/3;
+    }
+    .dish-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.82;
+      transition: transform 1.5s var(--ease), opacity 1.5s var(--ease);
+    }
+    .dish-thumb:hover img { transform: scale(1.04); opacity: 1; }
+
+    .dish-body {}
+    .dish-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.8rem;
+    }
+    .dish-name {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 300;
+      color: var(--text);
+    }
+    .dish-price-featured {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+    .dish-desc-featured {
+      font-size: 0.86rem;
+      line-height: 1.85;
+      color: var(--text-muted);
+      font-weight: 300;
+      max-width: 55ch;
+      margin-bottom: 1.2rem;
+    }
+    .dish-tags {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .tag {
+      font-size: 0.58rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.22rem 0.65rem;
+      border: 1px solid var(--gold-hair);
+      color: var(--text-muted);
+    }
+
+    /* Regular dish (text-only) */
+    .dish-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem 6rem;
+    }
+    .dish-item {
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      position: relative;
+    }
+    .dish-item::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 0;
+      width: 20px; height: 1px;
+      background: var(--gold-muted);
+    }
+    .dish-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.6rem;
+    }
+    .dish-item-name {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text);
+    }
+    .dish-item-price {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .dish-item-desc {
+      font-size: 0.8rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    /* ============================================================ FOOTER ============================================================ */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--gold-hair);
+      padding: 5rem 0 2.5rem;
+      text-align: center;
+    }
+    .footer-logo { font-family: var(--font-serif); font-size: 2.8rem; font-weight: 300; color: var(--gold); display: block; margin-bottom: 2rem; text-decoration: none; transition: opacity 0.3s ease; }
+    .footer-logo:hover { opacity: 0.75; }
+    .footer-links { display: flex; justify-content: center; gap: 2.5rem; margin-bottom: 2.5rem; }
+    .footer-address { font-size: 0.72rem; line-height: 2.2; color: var(--text-ghost); font-weight: 300; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 2rem; }
+    .footer-copy { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.2em; color: #2a2a2a; }
+
+    .coord-corner { position: fixed; bottom: 2rem; right: var(--pad); text-align: right; z-index: 150; line-height: 2; letter-spacing: 0.2em; pointer-events: none; }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+    .reveal.vis { opacity: 1; transform: translateY(0); }
+    .reveal.d1 { transition-delay: 0.1s; }
+    .reveal.d2 { transition-delay: 0.2s; }
+
+    /* ============================================================ RESPONSIVE ============================================================ */
+    @media (max-width: 900px) {
+      .dish-featured { grid-template-columns: 1fr; gap: 2rem; }
+      .dish-thumb { aspect-ratio: 16/9; max-width: 100%; }
+      .dish-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .burger { display: flex; }
+      .menu-content { padding: 5rem 0 6rem; }
+      .menu-category { margin-bottom: 5rem; }
+      .cat-header { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+      .coord-corner { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="site-nav">
+  <a href="index.html" class="nav-logo">CG.</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="t-nav">The Grille</a></li>
+    <li><a href="menu.html" class="t-nav active">The Menu</a></li>
+    <li><a href="reservations.html" class="t-nav">Contact</a></li>
+    <li><a href="reservations.html" class="t-nav btn-reserve">Reservations</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">The Grille</a>
+  <a href="menu.html">The Menu</a>
+  <a href="reservations.html">Contact</a>
+  <a href="reservations.html">Reservations</a>
+</div>
+
+<!-- PAGE HERO -->
+<header class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-glow"></div>
+  <div class="page-hero-content">
+    <p class="page-hero-intro t-micro">The Calgary Grille &nbsp;&mdash;&nbsp; MMXIV</p>
+    <div class="page-logo-frame">
+      <h1 class="page-title">The Menu</h1>
+    </div>
+  </div>
+</header>
+
+<!-- MENU CONTENT -->
+<main class="menu-content">
+  <div class="wrap">
+
+    <!-- ── STARTERS ── -->
+    <section class="menu-category">
+      <div class="cat-header reveal">
+        <h2 class="cat-title">Starters</h2>
+        <div class="cat-note t-micro">
+          All starters served à la table<br>
+          Recommended for sharing
+        </div>
+      </div>
+
+      <!-- Featured -->
+      <div class="dish-featured reveal">
+        <div class="dish-thumb">
+          <img
+            src="https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=1000&auto=format&fit=crop"
+            alt="Pacific Oysters"
+          />
+        </div>
+        <div class="dish-body">
+          <div class="dish-header-row">
+            <h3 class="dish-name">Pacific Oysters</h3>
+            <span class="dish-price-featured">Market</span>
+          </div>
+          <p class="dish-desc-featured">Half dozen, sourced daily from British Columbia's Fanny Bay. Served over crushed black ice with classic mignonette, fresh lemon, and a single drop of our house smoked vinegar.</p>
+          <div class="dish-tags">
+            <span class="tag">Daily Selection</span>
+            <span class="tag">Smoked Mignonette</span>
+            <span class="tag">Citrus</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dish-featured reveal d1">
+        <div class="dish-thumb">
+          <img
+            src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?q=80&w=1000&auto=format&fit=crop"
+            alt="Bone Marrow Butter"
+          />
+        </div>
+        <div class="dish-body">
+          <div class="dish-header-row">
+            <h3 class="dish-name">Roasted Bone Marrow</h3>
+            <span class="dish-price-featured">32</span>
+          </div>
+          <p class="dish-desc-featured">Halved canoe marrow bones roasted over open flame until trembling. Served with maldon salt, herb salsa verde, and thick-cut toasted brioche. A ritual as much as a dish.</p>
+          <div class="dish-tags">
+            <span class="tag">Open Flame</span>
+            <span class="tag">Maldon</span>
+            <span class="tag">Brioche</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text-only list -->
+      <div class="dish-list reveal">
+        <div class="dish-item">
+          <div class="dish-item-header">
+            <span class="dish-item-name">Steak Tartare</span>
+            <span class="dish-item-price">42</span>
+          </div>
+          <p class="dish-item-desc">Hand-cut Alberta tenderloin, capers, cornichon, shallot, Dijon, and quail egg. Served with grilled sourdough soldiers and house-pickled mustard seeds.</p>
+        </div>
+        <div class="dish-item">
+          <div class="dish-item-header">
+            <span class="dish-item-name">Chilled Beet Salad</span>
+            <span class="dish-item-price">24</span>
+          </div>
+          <p class="dish-item-desc">Heritage beets — golden, chioggia, and cardinal — with 36-month aged goat cheese, candied walnut, pomegranate molasses, and bitter watercress.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MAINS ── -->
+    <section class="menu-category">
+      <div class="cat-header reveal">
+        <h2 class="cat-title">Mains</h2>
+        <div class="cat-note t-micro">
+          All steaks rested 15 min<br>
+          Served à la carte
+        </div>
+      </div>
+
+      <!-- Featured -->
+      <div class="dish-featured reveal">
+        <div class="dish-thumb">
+          <img
+            src="https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=1000&auto=format&fit=crop"
+            alt="Bone-In Tomahawk"
+          />
+        </div>
+        <div class="dish-body">
+          <div class="dish-header-row">
+            <h3 class="dish-name">Bone-In Tomahawk</h3>
+            <span class="dish-price-featured">210</span>
+          </div>
+          <p class="dish-desc-featured">A masterpiece of butchery. Forty-five day dry-aged Alberta prime, kissed by white oak smoke and finished with a wild mushroom demi-glace and compound truffle butter. Carved table-side by your server.</p>
+          <div class="dish-tags">
+            <span class="tag">45-Day Dry Aged</span>
+            <span class="tag">White Oak</span>
+            <span class="tag">Chanterelle</span>
+            <span class="tag">Table-Side</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dish-featured reveal d1">
+        <div class="dish-thumb">
+          <img
+            src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1000&auto=format&fit=crop"
+            alt="Alberta Striploin"
+          />
+        </div>
+        <div class="dish-body">
+          <div class="dish-header-row">
+            <h3 class="dish-name">Alberta Striploin</h3>
+            <span class="dish-price-featured">95</span>
+          </div>
+          <p class="dish-desc-featured">14oz from Brant Lake Wagyu. Intense marbling yields an exceptionally rich, buttery texture. Charred over intense binchotan charcoal for a sharp, brittle crust that shatters on first contact.</p>
+          <div class="dish-tags">
+            <span class="tag">Wagyu Cross</span>
+            <span class="tag">Binchotan</span>
+            <span class="tag">Compound Butter</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text-only list -->
+      <div class="dish-list reveal">
+        <div class="dish-item">
+          <div class="dish-item-header">
+            <span class="dish-item-name">Ember-Roasted Venison</span>
+            <span class="dish-item-price">78</span>
+          </div>
+          <p class="dish-item-desc">Saddle of wild venison, pan-roasted with juniper and pine. Served alongside preserved summer chanterelles and a reduction of black garlic.</p>
+        </div>
+        <div class="dish-item">
+          <div class="dish-item-header">
+            <span class="dish-item-name">Grilled Atlantic Halibut</span>
+            <span class="dish-item-price">68</span>
+          </div>
+          <p class="dish-item-desc">Thick loin fillet, grilled over hardwood to a golden crust. Resting in preserved lemon caper beurre blanc, fennel confit, and sea herbs.</p>
+        </div>
+        <div class="dish-item">
+          <div class="dish-item-header">
+            <span class="dish-item-name">Dry-Aged Duck Breast</span>
+            <span class="dish-item-price">62</span>
+          </div>
+          <p class="dish-item-desc">21-day dry-aged Muscovy duck, scored and rendered over hardwood. Wild cherry and port reduction, pommes sarladaises, wilted winter greens.</p>
+        </div>
+        <div class="dish-item">
+          <div class="dish-item-header">
+            <span class="dish-item-name">Whole Roasted Cauliflower</span>
+            <span class="dish-item-price">44</span>
+          </div>
+          <p class="dish-item-desc">Coal-roasted whole head, dressed in smoked almond cream, golden raisins, and herb oil. A slow process and a genuinely extraordinary result. <em style="color:var(--gold-muted);">Vegetarian.</em></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SIDES ── -->
+    <section class="menu-category">
+      <div class="cat-header reveal">
+        <h2 class="cat-title">Sides</h2>
+        <div class="cat-note t-micro">
+          Recommended: two per table
+        </div>
+      </div>
+
+      <div class="dish-list reveal">
+        <div class="dish-item">
+          <div class="dish-item-header">
+            <span class="dish-item-name">Coal-Baked Roots</span>
+            <span class="dish-item-price">24</span>
+          </div>
+          <p class="dish-item-desc">Beets and parsnips buried directly in hearth ash overnight. Peeled and dressed in aged sherry vinegar and toasted hazelnut oil.</p>
+        </div>
+        <div class="dish-item">
+          <div class="dish-item-header">
+            <span class="dish-item-name">Duck Fat Fries</span>
+            <span class="dish-item-price">16</span>
+          </div>
+          <p class="dish-item-desc">Double-cooked in rendered duck fat. Maldon salt, cracked black pepper. House aioli and a smoked bone marrow dipping sauce alongside.</p>
+        </div>
+        <div class="dish-item">
+          <div class="dish-item-header">
+            <span class="dish-item-name">Grilled White Asparagus</span>
+            <span class="dish-item-price">18</span>
+          </div>
+          <p class="dish-item-desc">Thick spears, grilled over open embers. Dressed in brown butter, sea salt, toasted sourdough breadcrumbs, and a soft-boiled hen's egg.</p>
+        </div>
+        <div class="dish-item">
+          <div class="dish-item-header">
+            <span class="dish-item-name">Creamed Alberta Corn</span>
+            <span class="dish-item-price">14</span>
+          </div>
+          <p class="dish-item-desc">Summer-sweet corn, slow-creamed with thyme, shallot, and aged white cheddar. A simple preparation that asks nothing of you but your full attention.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── DESSERTS ── -->
+    <section class="menu-category">
+      <div class="cat-header reveal">
+        <h2 class="cat-title">Desserts</h2>
+        <div class="cat-note t-micro">
+          Pastry Chef: Helena Cross
+        </div>
+      </div>
+
+      <!-- Featured -->
+      <div class="dish-featured reveal">
+        <div class="dish-thumb">
+          <img
+            src="https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=1000&auto=format&fit=crop"
+            alt="Dark Chocolate Tart"
+          />
+        </div>
+        <div class="dish-body">
+          <div class="dish-header-row">
+            <h3 class="dish-name">Dark Chocolate Tart</h3>
+            <span class="dish-price-featured">22</span>
+          </div>
+          <p class="dish-desc-featured">Valrhona 72% dark chocolate ganache in a pressed bitter cocoa shell. Served with salted caramel, hazelnut praline, and a quenelle of house-churned vanilla bean ice cream.</p>
+          <div class="dish-tags">
+            <span class="tag">Valrhona</span>
+            <span class="tag">Salted Caramel</span>
+            <span class="tag">Hazelnut</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dish-list reveal">
+        <div class="dish-item">
+          <div class="dish-item-header">
+            <span class="dish-item-name">Crème Brûlée</span>
+            <span class="dish-item-price">18</span>
+          </div>
+          <p class="dish-item-desc">Classic Madagascar vanilla custard baked low and slow. Finished with a caramelized crust and fresh seasonal berries. Timeless for a reason.</p>
+        </div>
+        <div class="dish-item">
+          <div class="dish-item-header">
+            <span class="dish-item-name">Canadian Cheese Selection</span>
+            <span class="dish-item-price">32</span>
+          </div>
+          <p class="dish-item-desc">Three rotating artisan cheeses from Canadian producers. Accompanied by fruit compote, house-baked seed crackers, and raw walnut honey.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <a href="index.html" class="footer-logo">The Calgary Grille</a>
+    <nav class="footer-links">
+      <a href="index.html" class="t-nav">The Grille</a>
+      <a href="menu.html" class="t-nav">The Menu</a>
+      <a href="reservations.html" class="t-nav">Reservations</a>
+      <a href="#" class="t-nav">Instagram</a>
+      <a href="#" class="t-nav">Press</a>
+    </nav>
+    <p class="footer-address">
+      123 Stephen Avenue SW &nbsp;&mdash;&nbsp; Calgary, Alberta T2P 1C5<br>
+      Mon &ndash; Thu &nbsp;5 pm &ndash; 10 pm &nbsp;&nbsp;|&nbsp;&nbsp; Fri &ndash; Sat &nbsp;5 pm &ndash; 11 pm &nbsp;&nbsp;|&nbsp;&nbsp; Sunday Closed
+    </p>
+    <p class="footer-copy">&copy; MMXIV &nbsp; The Calgary Grille &nbsp;&mdash;&nbsp; All Rights Reserved</p>
+  </div>
+</footer>
+
+<div class="coord-corner t-micro">
+  LAT. 51.0447&deg; N<br>
+  LONG. 114.0719&deg; W
+</div>
+
+<script>
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      burger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+  }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
